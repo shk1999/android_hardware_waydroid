@@ -27,6 +27,7 @@
  */
 
 #include "wayland-hwc.h"
+#include "render-scale.h"
 
 #include "hwcomposer.h"
 #include "egl-tools.h"
@@ -471,7 +472,8 @@ static void fractional_scale_handle_preferred_scale(void *data, struct wp_fracti
         // but for debugging purpuses we may decide to disable one
         return;
     }
-    display->scale = scale_times_120 / 120.0;
+    const int percent = property_get_int32("ro.vendor.waydroid.render_percent", 100);
+    display->scale = waydroid::renderScale(scale_times_120, percent);
 }
 
 static const struct wp_fractional_scale_v1_listener fractional_scale_listener = {
